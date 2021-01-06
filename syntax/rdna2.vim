@@ -27,10 +27,12 @@ syn match rdna2ScalarRegister "\<s\[\d\+:\d\+\]"
 syn match rdna2VectorRegister "\<v\d\+\>"
 syn match rdna2VectorRegister "\<v\[\d\+:\d\+\]"
 
-hi def link rdna2Delimiter Delimiter
-hi def link rdna2Comment   Comment
-hi def link rdna2Number    Number
-hi def link rdna2Float     Float
-hi def link rdna2Label     Underlined
+hi def link rdna2Delimiter      Delimiter
+hi def link rdna2Comment        Comment
+hi def link rdna2Number         Number
+hi def link rdna2Float          Float
+hi def link rdna2Label          Underlined
+hi def link rdna2ScalarRegister Identifier
+hi def link rdna2VectorRegister Keyword
 
 let b:current_syntax = "rdna2"
