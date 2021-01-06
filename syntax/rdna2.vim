@@ -5,7 +5,7 @@ if exists("b:current_syntax")
     finish
 endif
 
-syn match rdna2Delimiter "[\[\[\)\)]"
+syn match rdna2Delimiter "[\[\]\(\)]"
 
 syn match rdna2Comment "//.*$"
 syn match rdna2Comment ";.*$"
