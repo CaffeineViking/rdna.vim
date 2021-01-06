@@ -6,6 +6,7 @@ if exists("b:current_syntax")
 endif
 
 syn match rdna2Comment "//.*$"
+syn match rdna2Comment "^;.*$"
 
 hi def link rdna2Comment Comment
 
