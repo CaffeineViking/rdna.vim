@@ -1,0 +1,146 @@
+#version 460 core
+
+#define PPLL_NULL_NODE 0xffffffff
+#define PPLL_MAXIMUM_DEPTH 3.e+38
+
+struct Node {
+    uint color;
+    float depth;
+    uint prev;
+};
+
+layout(binding = 5, r32ui) uniform uimage2D ppll_heads;
+layout(binding = 6, std430) buffer LinkedList {
+    Node ppll_nodes[];
+};
+
+layout(binding = 7) uniform Config { uint ppll_size; };
+layout(binding = 8, std430) buffer LinkedListCounter {
+    uint ppll_counter;
+};
+
+uint ppll_next_node() {
+    uint next_node = atomicAdd(ppll_counter, 1u);
+    if (next_node > ppll_size)
+        return PPLL_NULL_NODE;
+    ppll_nodes[next_node].prev = PPLL_NULL_NODE;
+    return next_node;
+}
+
+void ppll_node_data(uint node, vec4 color, float depth) {
+    ppll_nodes[node].color = packUnorm4x8(color);
+    ppll_nodes[node].depth = depth; // don't pack
+}
+
+Node ppll_node(uint node) {
+    return ppll_nodes[node];
+}
+
+uint ppll_head_node(ivec2 pixel) {
+    return imageLoad(ppll_heads, pixel).r;
+}
+
+void ppll_link_node(ivec2 pixel, uint next_node) {
+    uint prev_node = imageAtomicExchange(ppll_heads, pixel,
+                                         next_node);
+    ppll_nodes[next_node].prev = prev_node;
+}
+
+layout(local_size_x = 8,    local_size_y = 8) in;
+layout(binding = 9, rgba8) uniform image2D color;
+
+// Resolve step based on the PPLL code in TressFX:
+// TressFX/amd_tressfx/src/Shader/TressFXPPLL.hlsl
+// with some minor modifications for OpenGL usage.
+
+#define K_BUFFER_SIZE 16
+#define MAX_FRAGMENTS 1024
+
+void main() {
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+    uint  pixel_head_node = ppll_head_node(pixel);
+
+    if (pixel_head_node == PPLL_NULL_NODE)
+        return;
+
+    Node nodes[K_BUFFER_SIZE];
+
+    // Makes sure k-buffer gets maximum depth.
+    for (uint k = 0; k < K_BUFFER_SIZE; ++k) {
+        nodes[k].depth = PPLL_MAXIMUM_DEPTH;
+        nodes[k].color = 0;
+    }
+
+    // Inserts the first elements of the PPLL.
+    for (uint k = 0; k < K_BUFFER_SIZE; ++k) {
+        if (pixel_head_node != PPLL_NULL_NODE) {
+            nodes[k] = ppll_node(pixel_head_node);
+            pixel_head_node = nodes[k].prev;
+        }
+    }
+
+    // Background results will be blended as well.
+    vec4 resolved_color = imageLoad(color, pixel);
+
+    // Replaces fragments in k-buffer if there
+    // are any "closer" fragments in the PPLL.
+    // Other ones are blended without sorting.
+    for (uint f = 0; f < MAX_FRAGMENTS; ++f) {
+        if (pixel_head_node == PPLL_NULL_NODE)
+            break;
+
+        float furthest_depth = 0;
+        uint  furthest_index = 0;
+
+        // Find furthest fragment in our k-buffer.
+        for (uint k = 0; k < K_BUFFER_SIZE; ++k) {
+            if (nodes[k].depth > furthest_depth) {
+                furthest_depth = nodes[k].depth;
+                furthest_index = k;
+            }
+        }
+
+        Node fragment = ppll_node(pixel_head_node);
+        uint next_pixel_head_index = fragment.prev;
+
+        // If PPLL node is closer, we swap it!
+        if (fragment.depth < furthest_depth) {
+            Node tmp = nodes[furthest_index];
+            nodes[furthest_index] = fragment;
+            fragment = tmp; // Will be merged
+        }
+
+        vec4 fragment_color = unpackUnorm4x8(fragment.color);
+
+        // Blend fragments in an OIT-way, not really sorted.
+        resolved_color = mix(resolved_color, fragment_color,
+                             fragment_color.a);
+
+        pixel_head_node = next_pixel_head_index;
+    }
+
+    // Just make sure the *top-most* fragments
+    // are correctly blended by sorting these!
+    for (uint k = 0; k < K_BUFFER_SIZE; ++k) {
+        float furthest_depth = 0;
+        uint  furthest_index = 0;
+
+        // Find furthest fragment in our k-buffer.
+        for (uint i = 0; i < K_BUFFER_SIZE; ++i) {
+            if (nodes[i].depth > furthest_depth) {
+                furthest_depth = nodes[i].depth;
+                furthest_index = i;
+            }
+        }
+
+        nodes[furthest_index].depth = 0; // Ignore
+
+        vec4 node_color = unpackUnorm4x8(nodes[furthest_index].color);
+
+        // Blend the fragments correctly: back-to-front.
+        resolved_color = mix(resolved_color, node_color,
+                             node_color.a);
+    }
+
+    imageStore(color, pixel, resolved_color);
+}
