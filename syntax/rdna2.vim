@@ -17,7 +17,7 @@ syn match rdna2Float "\<\d+\.\>"
 syn match rdna2Float "\<\d+\.\d+\>"
 syn match rdna2Float "\<\.\d+\>"
 
-syn match rdna2Label "^\w\+:$"
+syn match rdna2Label "\<\w\+:\>"
 
 syn match rdna2ScalarRegister "\<s\d\+\>"
 syn match rdna2ScalarRegister "\[s\d\+\(\s*,\s*s\d\+\)*\]"
