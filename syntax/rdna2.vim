@@ -19,6 +19,9 @@ syn match rdna2Float "\<\.\d+\>"
 
 syn match rdna2Label "\w\+:$"
 
+syn match rdna2ScalarRegister "\<s\d\+\>"
+syn match rdna2ScalarRegister "\<s\[\d\+:\d\+\]"
+
 hi def link rdna2Comment Comment
 hi def link rdna2Number  Number
 hi def link rdna2Float   Float
