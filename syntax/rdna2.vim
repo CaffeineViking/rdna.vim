@@ -9,6 +9,16 @@ syn match rdna2Comment "//.*$"
 syn match rdna2Comment ";.*$"
 syn match rdna2Comment ".*=.*"
 
+syn match rdna2Number "\<0[xX]\x\+\>"
+syn match rdna2Number "\<\d\+\>"
+syn match rdna2Number "\<0[oO]\o\+\>"
+
+syn match rdna2Float "\<\d+\.\>"
+syn match rdna2Float "\<\d+\.\d+\>"
+syn match rdna2Float "\<\.\d+\>"
+
 hi def link rdna2Comment Comment
+hi def link rdna2Number  Number
+hi def link rdna2Float   Float
 
 let b:current_syntax = "rdna2"
