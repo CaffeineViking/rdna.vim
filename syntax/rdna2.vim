@@ -24,6 +24,9 @@ syn match rdna2Label "\w\+:$"
 syn match rdna2ScalarRegister "\<s\d\+\>"
 syn match rdna2ScalarRegister "\<s\[\d\+:\d\+\]"
 
+syn match rdna2VectorRegister "\<v\d\+\>"
+syn match rdna2VectorRegister "\<v\[\d\+:\d\+\]"
+
 hi def link rdna2Delimiter Delimiter
 hi def link rdna2Comment   Comment
 hi def link rdna2Number    Number
