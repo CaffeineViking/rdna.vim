@@ -32,7 +32,9 @@ hi def link rdna2Comment        Comment
 hi def link rdna2Number         Number
 hi def link rdna2Float          Float
 hi def link rdna2Label          Underlined
-hi def link rdna2ScalarRegister Identifier
-hi def link rdna2VectorRegister Keyword
+hi def link rdna2ScalarRegister rdna2Scalar
+hi def link rdna2VectorRegister rdna2Vector
+hi def link rdna2Scalar         Identifier
+hi def link rdna2Vector         Type
 
 let b:current_syntax = "rdna2"
