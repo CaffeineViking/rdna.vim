@@ -13,9 +13,9 @@ syn match rdna2Number "\<0[xX]\x\+\>"
 syn match rdna2Number "\<\d\+\>"
 syn match rdna2Number "\<0[oO]\o\+\>"
 
-syn match rdna2Float "\<\d\+\.\>"
+syn match rdna2Float "\<\d\+\."
 syn match rdna2Float "\<\d\+\.\d\+\>"
-syn match rdna2Float "\<\.\d\+\>"
+syn match rdna2Float "\.\d\+\>"
 
 syn match rdna2Label "^\w\+:$"
 
