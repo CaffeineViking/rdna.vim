@@ -17,8 +17,11 @@ syn match rdna2Float "\<\d+\.\>"
 syn match rdna2Float "\<\d+\.\d+\>"
 syn match rdna2Float "\<\.\d+\>"
 
+syn match rdna2Label "\w\+:$"
+
 hi def link rdna2Comment Comment
 hi def link rdna2Number  Number
 hi def link rdna2Float   Float
+hi def link rdna2Label   Underlined
 
 let b:current_syntax = "rdna2"
