@@ -17,6 +17,10 @@ syn match rdnaFloat "\<\d\+\."
 syn match rdnaFloat "\<\d\+\.\d\+\>"
 syn match rdnaFloat "\.\d\+\>"
 
+syn match rdnaScalar "\<s\[\d\+:\d\+\]"
+syn match rdnaScalar "\<s\d\+\>"
+syn match rdnaScalar "\[s\d\+\(\s*,\s*s\d\+\)*\]"
+
 hi def link rdnaComment Comment
 hi def link rdnaNumber  Number
 hi def link rdnaFloat   Float
