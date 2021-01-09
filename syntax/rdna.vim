@@ -21,9 +21,13 @@ syn match rdnaScalar "\<s\[\d\+:\d\+\]"
 syn match rdnaScalar "\<s\d\+\>"
 syn match rdnaScalar "\[s\d\+\(\s*,\s*s\d\+\)*\]"
 
+syn match rdnaScalar "\<s_\w\{-}\>"
+
 syn match rdnaVector "\<v\[\d\+:\d\+\]"
 syn match rdnaVector "\<v\d\+\>"
 syn match rdnaVector "\[v\d\+\(\s*,\s*v\d\+\)*\]"
+
+syn match rdnaVector "\<v_\w\{-}\>"
 
 hi def link rdnaComment Comment
 hi def link rdnaNumber  Number
