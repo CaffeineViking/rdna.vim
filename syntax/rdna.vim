@@ -20,6 +20,5 @@ syn match rdnaFloat "\.\d\+\>"
 hi def link rdnaComment Comment
 hi def link rdnaNumber  Number
 hi def link rdnaFloat   Float
-hi def link rdnaLabel   Underlined
 
 let b:current_syntax = "rdna"
