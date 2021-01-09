@@ -17,23 +17,9 @@ syn match rdna2Float "\<\d\+\."
 syn match rdna2Float "\<\d\+\.\d\+\>"
 syn match rdna2Float "\.\d\+\>"
 
-syn match rdna2Label "^\w\+:$"
-
-syn match rdna2ScalarRegister "\<s\d\+\>"
-syn match rdna2ScalarRegister "\[s\d\+\(\s*,\s*s\d\+\)*\]"
-syn match rdna2ScalarRegister "\<s\[\d\+:\d\+\]"
-
-syn match rdna2VectorRegister "\<v\d\+\>"
-syn match rdna2VectorRegister "\[v\d\+\(\s*,\s*v\d\+\)*\]"
-syn match rdna2VectorRegister "\<v\[\d\+:\d\+\]"
-
-hi def link rdna2Comment        Comment
-hi def link rdna2Number         Number
-hi def link rdna2Float          Float
-hi def link rdna2Label          Underlined
-hi def link rdna2ScalarRegister rdna2Scalar
-hi def link rdna2VectorRegister rdna2Vector
-hi def link rdna2Scalar         Identifier
-hi def link rdna2Vector         Type
+hi def link rdna2Comment Comment
+hi def link rdna2Number  Number
+hi def link rdna2Float   Float
+hi def link rdna2Label   Underlined
 
 let b:current_syntax = "rdna2"
