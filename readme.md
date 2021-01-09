@@ -1,4 +1,4 @@
-# rdna2.vim
+# rdna.vim
 
 ## Installation
 
@@ -7,7 +7,7 @@
 Add this line to your `.vimrc` e.g. in `~`
 
 ```viml
-Plugin 'CaffeineViking/rdna2.vim'
+Plugin 'CaffeineViking/rdna.vim'
 ```
 
 Restart `vim` and run `:PluginInstall`
@@ -16,7 +16,7 @@ Restart `vim` and run `:PluginInstall`
 
 ```sh
 $ cd ~/.vim/bundle
-$ git clone https://github.com/CaffeineViking/rdna2.vim
+$ git clone https://github.com/CaffeineViking/rdna.vim
 ```
 
 ### Manual
