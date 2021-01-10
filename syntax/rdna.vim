@@ -38,8 +38,4 @@ syn keyword rdnaBranchInstruction s_branch s_setpc s_swappc s_getpc s_getpc_b64
 syn keyword rdnaBranchInstruction s_call_b64 s_subvector_loop_begin s_subvector_loop_end
 syn keyword rdnaMemoryInstruction get_resinfo
 
-hi def link rdnaComment Comment
-hi def link rdnaInteger Number
-hi def link rdnaFloat Float
-
 let b:current_syntax = "rdna"
