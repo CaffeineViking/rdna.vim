@@ -17,17 +17,31 @@ syn match rdnaFloat "\<\d\+\."
 syn match rdnaFloat "\<\d\+\.\d\+\>"
 syn match rdnaFloat "\.\d\+\>"
 
-syn match rdnaSGPR "\<s\d\+\>"
-syn match rdnaSGPR "\[s\d\+\(\s*,\s*s\d\+\)*\]"
-syn match rdnaSGPR "\<s\[\d\+:\d\+\]"
+syn match rdnaLabel "^\w\{-}:"
 
-syn match rdnaSALU "\<s_\w\{-}\>"
+syn match rdnaScalarRegister "\<s\d\+\>"
+syn match rdnaScalarRegister "\[s\d\+\(\s*,\s*s\d\+\)*\]"
+syn match rdnaScalarRegister "\<s\[\d\+:\d\+\]"
 
-syn match rdnaVGPR "\<v\[\d\+:\d\+\]"
-syn match rdnaVGPR "\<v\d\+\>"
-syn match rdnaVGPR "\[v\d\+\(\s*,\s*v\d\+\)*\]"
+syn match rdnaVectorRegister "\<v\[\d\+:\d\+\]"
+syn match rdnaVectorRegister "\<v\d\+\>"
+syn match rdnaVectorRegister "\[v\d\+\(\s*,\s*v\d\+\)*\]"
 
-syn match rdnaVALU "\<v_\w\{-}\>"
+syn keyword rdnaControlInstruction s_endpgm s_endpgm_saved s_nop s_trap s_rfe s_setprio
+syn keyword rdnaControlInstruction s_version s_code_end s_sendmsg s_clause s_sleep
+
+syn match rdnaBranchInstruction "\<s_cbranch_\w\{-}\>"
+
+syn keyword rdnaBranchInstruction s_branch s_setpc s_swappc s_getpc s_call_b64
+syn keyword rdnaBranchInstruction s_subvector_loop_begin s_subvector_loop_end
+
+syn match rdnaScalarInstruction "\<s_\w\{-}\>"
+
+syn match rdnaVectorInstruction "\<v_\w\{-}\>"
+
+syn match rdnaMemoryInstruction "\<\(buffer\|sample\|gather\|image\|flat\|ds\)_\w\{-}\>"
+
+syn keyword rdnaMemoryInstruction get_resinfo
 
 hi def link rdnaComment Comment
 hi def link rdnaInteger Number
