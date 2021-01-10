@@ -40,6 +40,6 @@ syn keyword rdnaMemoryInstruction get_resinfo
 
 hi def link rdnaComment Comment
 hi def link rdnaInteger Number
-hi def link rdnaFloat   Float
+hi def link rdnaFloat Float
 
 let b:current_syntax = "rdna"
