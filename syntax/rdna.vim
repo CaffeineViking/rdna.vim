@@ -14,7 +14,7 @@ syn match rdnaComment "^.*=.*$"
 syn match rdnaNumber "\<[-+]\?[0-9]\+\(\.[0-9]\+\)\?\>"
 syn match rdnaNumber "\<0[xX][0-9a-fA-F]\+\>"
 
-syn match rdnaLabel "^\s*[a-z_][a-z0-9_]*:\s*$"he=e-1
+syn match rdnaLabel "^\s*[a-z_][a-z0-9_]*:$"he=e-1
 
 syn case match
 
