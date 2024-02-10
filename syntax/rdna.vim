@@ -8,6 +8,7 @@ endif
 syn case ignore
 
 syn match rdnaComment ";.*"
+syn match rdnaComment "//.*"
 
 syn case match
 
