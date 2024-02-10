@@ -7,11 +7,18 @@ endif
 
 syn case ignore
 
-syn match rdnaComment ";.*"
+syn match rdnaComment "^;.*"
 syn match rdnaComment "//.*"
+
+syn match rdnaNumber "\<[-+]\?[0-9]\+\(\.[0-9]\+\)\?\>"
+syn match rdnaNumber "\<0[xX][0-9a-fA-F]\+\>"
+
+syn match rdnaLabel "^\s*[a-z_][a-z0-9_]*:"he=e-1
 
 syn case match
 
 hi def link rdnaComment Comment
+hi def link rdnaNumber  Number
+hi def link rdnaLabel   Label
 
 let b:current_syntax = "rdna"
