@@ -4,11 +4,11 @@ Vim syntax highlighting for the AMD RDNA 1, 2, 3, 3.5 and 4 instruction sets, as
 
 ## Jumping
 
-| Keys        | Jumps to                                                                                  |
-|-------------|-------------------------------------------------------------------------------------------|
-| `gd`        | The definition of a label or symbol, or the last write to a register above the cursor.    |
-| `*` / `#`   | The next / previous use of a register, where `v4` also finds `v[3:5]`. Repeat with `n`.   |
-| `]]` / `[[` | The next / previous label.                                                                |
+| Keys            | Jumps to                                                                                |
+|-----------------|-----------------------------------------------------------------------------------------|
+| `gd` / `Ctrl-]` | The definition of a label or symbol, or the last write to a register above the cursor.  |
+| `*` / `#`       | The next / previous use of a register, where `v4` also finds `v[3:5]`. Repeat with `n`. |
+| `]]` / `[[`     | The next / previous label.                                                              |
 
 The last write is the closest one above in the file, it doesn't follow branches. Use `let g:no_rdna_maps = 1` to disable these.
 
