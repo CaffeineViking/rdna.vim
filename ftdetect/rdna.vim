@@ -1,4 +1,4 @@
 " Language: AMD RDNA ISA
 " Maintainer: Erik S. V. Jansson <caffeineviking@gmail.com>
 
-autocmd! BufNewFile,BufRead *.rdna set filetype=rdna
+autocmd! BufNewFile,BufRead *.amdisa,*.isa set filetype=rdna

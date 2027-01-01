@@ -1,6 +1,6 @@
 # rdna.vim
 
-Vim syntax highlighting for the AMD RDNA 1, 2, 3, 3.5 and 4 instruction sets, as written by the Radeon GPU Analyzer (RGA) and LLVM. Used for `*.rdna` files, or any buffer after `:set filetype=rdna`. See `resolve.rdna` for an example.
+Vim syntax highlighting for the AMD RDNA 1, 2, 3, 3.5 and 4 instruction sets, as written by the Radeon GPU Analyzer (RGA) and LLVM. Used for `*.amdisa` and `*.isa` files (the RGA defaults), or any buffer after `:set filetype=rdna`. See `resolve.isa` for an example.
 
 ## References
 
